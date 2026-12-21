@@ -113,3 +113,9 @@ def test_cli_json(transport, monkeypatch, capsys):
 def test_cli_bad_postcode(capsys):
     assert main(["nope"]) == 1
     assert "not a valid UK postcode" in capsys.readouterr().err
+
+
+def test_whatdotheyknow_403_explains_ip_blocking():
+    http = HTTPClient(transport=lambda m, u, b: (403, None), retries=0)
+    with pytest.raises(APIError, match="blocks some cloud"):
+        http.get("https://www.whatdotheyknow.com", "/body/x.json")

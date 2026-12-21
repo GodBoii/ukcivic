@@ -75,12 +75,15 @@ client.foi_body("westminster_city_council")   # name, request count, "make a req
 profile.council_foi_search_url                # always set: search link for the council on WhatDoTheyKnow
 ```
 
+WhatDoTheyKnow blocks some cloud and data-centre IP ranges, so `foi_body()` can return HTTP 403 when run from CI or a hosted server even though it works from a home connection. The search link is for people to click, so it's unaffected.
+
 ## Design choices
 
 - **Partial failure is normal.** `profile()` only raises for a bad or unknown postcode. If Parliament's API is down or you have no Democracy Club key, you still get everything else, and the reason lands in `profile.errors`.
 - **Validate before the network.** `ukcivic.normalise("sw1a1aa")` returns `"SW1A 1AA"` and rejects malformed input offline.
 - **No dependencies.** Standard library only, Python 3.10+. Retries with backoff on 429 and 5xx, a small TTL cache, and API keys are scrubbed from every error message.
 - **Testable.** Pass `transport=` to `Client` to stub all HTTP. The test suite never touches the network.
+- **Checked against the real APIs weekly.** A scheduled [live check](.github/workflows/live.yml) calls every upstream service, so API changes get caught early.
 
 ## Sources and attribution
 

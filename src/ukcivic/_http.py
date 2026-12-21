@@ -91,6 +91,13 @@ class HTTPClient:
                 return data
             if status == 404:
                 raise NotFound(_message(data) or f"Not found: {redact(url)}", status=404, payload=data)
+            if status == 403 and "whatdotheyknow.com" in url:
+                raise APIError(
+                    "WhatDoTheyKnow refused the request (HTTP 403). It blocks some cloud and "
+                    "data-centre IPs; try from another network.",
+                    status=403,
+                    payload=data,
+                )
             if status is not None and status not in RETRY_STATUSES:
                 raise APIError(
                     _message(data) or f"HTTP {status} from {redact(url)}", status=status, payload=data
