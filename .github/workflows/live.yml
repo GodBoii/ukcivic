@@ -1,0 +1,27 @@
+name: Live API check
+
+# Hits the real upstream APIs. Runs on changes to the library, weekly, and on demand,
+# so upstream API changes show up here before they reach users.
+
+on:
+  push:
+    branches: [main]
+    paths: ["src/**", "scripts/smoke.py", ".github/workflows/live.yml"]
+  schedule:
+    - cron: "17 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install .
+      - run: ukcivic "SW1A 1AA"
+      - run: python scripts/smoke.py
