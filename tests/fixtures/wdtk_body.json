@@ -1,0 +1,7 @@
+{
+  "_note": "Minimal WhatDoTheyKnow /body/<url_name>.json shape used in tests.",
+  "id": 1,
+  "url_name": "sevenoaks_district_council",
+  "name": "Sevenoaks District Council",
+  "info": {"requests_count": 1234}
+}

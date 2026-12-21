@@ -1,0 +1,29 @@
+{
+  "_note": "Trimmed from the example response in the postcodes.io docs (GET /postcodes/BR87RE).",
+  "status": 200,
+  "result": {
+    "postcode": "BR8 7RE",
+    "quality": 1,
+    "eastings": 551626,
+    "northings": 170342,
+    "country": "England",
+    "region": "South East",
+    "outcode": "BR8",
+    "parliamentary_constituency": "Sevenoaks",
+    "parliamentary_constituency_2024": "Sevenoaks",
+    "admin_district": "Sevenoaks",
+    "parish": "Hextable",
+    "admin_county": "Kent",
+    "admin_ward": "Hextable",
+    "latitude": null,
+    "longitude": null,
+    "codes": {
+      "admin_district": "E07000111",
+      "admin_county": "E10000016",
+      "admin_ward": "E05009960",
+      "parish": "E04012394",
+      "parliamentary_constituency": "E14001465",
+      "parliamentary_constituency_2024": "E14001465"
+    }
+  }
+}

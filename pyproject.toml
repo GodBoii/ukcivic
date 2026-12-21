@@ -1,0 +1,50 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ukcivic"
+dynamic = ["version"]
+description = "One UK postcode in: constituency, MP, council, ward, upcoming elections and FOI links out."
+readme = "README.md"
+requires-python = ">=3.9"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Yahya Omar" }]
+keywords = ["uk", "postcode", "mp", "parliament", "elections", "civic-tech", "foi", "democracy", "council"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Intended Audience :: Developers",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Topic :: Sociology",
+  "Typing :: Typed",
+]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=7", "ruff>=0.4"]
+
+[project.scripts]
+ukcivic = "ukcivic.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/pirateboy69/ukcivic"
+Issues = "https://github.com/pirateboy69/ukcivic/issues"
+
+[tool.setuptools.dynamic]
+version = { attr = "ukcivic.__version__" }
+
+[tool.setuptools.package-data]
+ukcivic = ["py.typed"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py39"
+
+[tool.ruff.lint]
+# Keep typing.Optional/List style so the code stays valid on Python 3.9.
+select = ["E", "F", "W", "I", "B"]

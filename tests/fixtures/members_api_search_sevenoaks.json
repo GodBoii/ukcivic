@@ -1,0 +1,50 @@
+{
+  "_note": "Shape of GET /api/Location/Constituency/Search?searchText=Sevenoaks, trimmed.",
+  "items": [
+    {
+      "value": {
+        "id": 4280,
+        "name": "Sevenoaks",
+        "startDate": "2024-05-31T00:00:00",
+        "endDate": null,
+        "currentRepresentation": {
+          "member": {
+            "value": {
+              "id": 4780,
+              "nameListAs": "Trott, Laura",
+              "nameDisplayAs": "Laura Trott",
+              "latestParty": {"id": 4, "name": "Conservative", "abbreviation": "Con"},
+              "latestHouseMembership": {
+                "membershipFrom": "Sevenoaks",
+                "membershipFromId": 4280,
+                "house": 1,
+                "membershipStartDate": "2024-07-04T00:00:00",
+                "membershipEndDate": null
+              },
+              "thumbnailUrl": "https://members-api.parliament.uk/api/Members/4780/Thumbnail"
+            }
+          },
+          "representation": {
+            "membershipFrom": "Sevenoaks",
+            "membershipFromId": 4280,
+            "house": 1,
+            "membershipStartDate": "2024-07-04T00:00:00",
+            "membershipEndDate": null
+          }
+        }
+      }
+    },
+    {
+      "value": {
+        "id": 3700,
+        "name": "Sevenoaks",
+        "startDate": "2010-05-06T00:00:00",
+        "endDate": "2024-05-30T00:00:00",
+        "currentRepresentation": null
+      }
+    }
+  ],
+  "totalResults": 2,
+  "skip": 0,
+  "take": 20
+}
