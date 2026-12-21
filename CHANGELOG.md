@@ -9,4 +9,4 @@ First release.
 - Offline postcode validation and normalisation
 - Retries with backoff, TTL cache, API keys scrubbed from errors
 - `ukcivic` command line tool with text and `--json` output
-- Zero runtime dependencies, Python 3.9+
+- Zero runtime dependencies, Python 3.10+

@@ -79,7 +79,7 @@ profile.council_foi_search_url                # always set: search link for the 
 
 - **Partial failure is normal.** `profile()` only raises for a bad or unknown postcode. If Parliament's API is down or you have no Democracy Club key, you still get everything else, and the reason lands in `profile.errors`.
 - **Validate before the network.** `ukcivic.normalise("sw1a1aa")` returns `"SW1A 1AA"` and rejects malformed input offline.
-- **No dependencies.** Standard library only, Python 3.9+. Retries with backoff on 429 and 5xx, a small TTL cache, and API keys are scrubbed from every error message.
+- **No dependencies.** Standard library only, Python 3.10+. Retries with backoff on 429 and 5xx, a small TTL cache, and API keys are scrubbed from every error message.
 - **Testable.** Pass `transport=` to `Client` to stub all HTTP. The test suite never touches the network.
 
 ## Sources and attribution

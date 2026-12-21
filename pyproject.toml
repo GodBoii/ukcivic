@@ -7,7 +7,7 @@ name = "ukcivic"
 dynamic = ["version"]
 description = "One UK postcode in: constituency, MP, council, ward, upcoming elections and FOI links out."
 readme = "README.md"
-requires-python = ">=3.9"
+requires-python = ">=3.10"
 license = "MIT"
 license-files = ["LICENSE"]
 authors = [{ name = "Yahya Omar" }]
@@ -43,8 +43,8 @@ testpaths = ["tests"]
 
 [tool.ruff]
 line-length = 110
-target-version = "py39"
+target-version = "py310"
 
 [tool.ruff.lint]
-# Keep typing.Optional/List style so the code stays valid on Python 3.9.
+# Keep typing.Optional/List style for readability across supported versions.
 select = ["E", "F", "W", "I", "B"]

@@ -43,9 +43,9 @@ class Postcodes:
         for start in range(0, len(cleaned), BULK_LIMIT):
             chunk = cleaned[start : start + BULK_LIMIT]
             data = self._http.post(self._base, "/postcodes", {"postcodes": chunk})
-            for item, asked in zip(data["result"], chunk):
+            for item in data["result"]:
                 result = item.get("result")
-                out[asked] = parse_area(result) if result else None
+                out[normalise(item["query"])] = parse_area(result) if result else None
         return out
 
 
